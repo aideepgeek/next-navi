@@ -1,7 +1,11 @@
+'use client'
+
 import React from 'react'
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline'
-
+import FormatColorTextIcon from '@mui/icons-material/FormatColorText';
+import CategoryIcon from '@mui/icons-material/Category';
+import { useRouter } from 'next/navigation';
 
 const navigation = [
   { name: '首页', href: '/', current: true },
@@ -15,10 +19,25 @@ function classNames(...classes: string[]) {
 }
 
 export default function Header() {
+
+  const router = useRouter()
+  const handleClick = (text: string) => {
+    if (window.location.pathname === '/') {
+        const element = document.getElementById(text)
+        element?.scrollIntoView({behavior: 'smooth'})
+    } else {
+        router.push(`/`)
+        setTimeout(() => {
+            const element = document.getElementById(text)
+            element?.scrollIntoView({behavior: 'smooth'})
+        }, 300)
+    }
+  }
+
   return (
-    <Disclosure as="nav" className="ml-64 bg-gray-800 w-full fixed">
-      <div className="max-w-7xl px-2 sm:px-6 lg:px-8">
-        <div className="relative flex h-16 items-center justify-between">
+    <Disclosure as="nav" className="bg-gray-800 w-full fixed">
+      <div className="max-w-7xl">
+        <div className="relative flex h-16 items-center">
           <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
             {/* Mobile menu button*/}
             <DisclosureButton className="group relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-white/5 hover:text-white focus:outline-2 focus:-outline-offset-1 focus:outline-indigo-500">
@@ -29,8 +48,14 @@ export default function Header() {
             </DisclosureButton>
           </div>
           <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
-
-            <div className="hidden sm:ml-6 sm:block">
+            <div 
+                  className='w-64 flex justify-center items-center gap-2'
+                  onClick={() => handleClick('/')}
+              >
+                <CategoryIcon className='h-10 w-10 bg-white rounded-full p-0.5' />
+                <p className='text-2xl font-bold text-white' onClick={() => handleClick('/')}>AI导航站</p>
+            </div>
+            <div className="flex">
               <div className="flex space-x-4">
                 {navigation.map((item) => (
                   <a
@@ -39,7 +64,7 @@ export default function Header() {
                     aria-current={item.current ? 'page' : undefined}
                     className={classNames(
                       item.current ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white',
-                      'rounded-md px-3 py-2 text-sm font-medium',
+                      'rounded-md px-3 py-2 text-md font-medium',
                     )}
                   >
                     {item.name}

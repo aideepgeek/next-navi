@@ -60,6 +60,7 @@ const Card = (props: Props) => {
         {/* 广告位 */}
         <div className='w-full h-128 bg-gray-200 rounded-lg mt-8'>
             {/* <p className='text-2xl font-bold'>广告位</p> */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://picsum.photos/800/600" alt="广告位" className='w-full h-full object-cover' />
         </div>
       </div>

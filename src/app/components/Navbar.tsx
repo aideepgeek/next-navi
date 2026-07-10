@@ -1,8 +1,6 @@
 'use client'
 
 import React from 'react'
-import FormatColorTextIcon from '@mui/icons-material/FormatColorText';
-import CategoryIcon from '@mui/icons-material/Category';
 import WhatshotIcon from '@mui/icons-material/Whatshot';
 import ChatIcon from '@mui/icons-material/Chat';
 import EditNoteIcon from '@mui/icons-material/EditNote';
@@ -33,16 +31,8 @@ const Navbar = (props: Props) => {
     }
 
   return (
-    <div className='h-screen bg-slate-300 flex flex-col items-center gap-4'> 
+    <div className='h-screen bg-slate-300 flex flex-col items-center gap-4 mt-16'> 
         <div className='mt-6 w-3/4 h-full flex flex-col gap-8'>
-            {/* logo */}
-            <div 
-                className='flex items-center gap-2'
-                onClick={() => handleClick('/')}
-            >
-                <CategoryIcon className='h-10 w-10 bg-white rounded-full p-1' />
-                <p className='text-2xl font-bold'>AI导航站</p>
-            </div>
             {/* menu */}
             <div className='flex flex-col items-center justify-center w-3/4 gap-6'>
                     {/* 第一行 */}

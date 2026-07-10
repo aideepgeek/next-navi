@@ -29,6 +29,7 @@ export default function Home() {
       setData(filteredData)
     }
   }
+  
   return (
     <div className="h-min-screen w-full scroll-auto">
       {/* 搜索栏 */}
