@@ -9,8 +9,8 @@ import { useRouter } from 'next/navigation';
 
 const navigation = [
   { name: '首页', href: '/', current: true },
-  { name: '资讯', href: '/news', current: false },
-  { name: '项目', href: '/projects', current: false },
+  // { name: '资讯', href: '/news', current: false },
+  // { name: '项目', href: '/projects', current: false },
   { name: '关于', href: '/about', current: false },
 ]
 
