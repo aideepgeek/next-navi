@@ -1,16 +1,48 @@
+import { Card, CardContent } from "@mui/material";
 import { Metadata } from "next";
-import {
-  Brain,
-  Globe,
-  Download,
-  Plus,
-  Trophy,
-  Search,
-  ExternalLink,
-  Sparkles,
-} from "lucide-react";
-import { Button } from "@/ui/common/button";
 import Link from "next/link";
+
+const Brain = ({ className }: { className?: string }) => (
+  <span className={className} aria-hidden="true">
+    🧠
+  </span>
+);
+
+const Globe = ({ className }: { className?: string }) => (
+  <span className={className} aria-hidden="true">
+    🌐
+  </span>
+);
+
+const Download = ({ className }: { className?: string }) => (
+  <span className={className} aria-hidden="true">
+    ⬇️
+  </span>
+);
+
+const Plus = ({ className }: { className?: string }) => (
+  <span className={className} aria-hidden="true">
+    ➕
+  </span>
+);
+
+const Trophy = ({ className }: { className?: string }) => (
+  <span className={className} aria-hidden="true">
+    🏆
+  </span>
+);
+
+const Search = ({ className }: { className?: string }) => (
+  <span className={className} aria-hidden="true">
+    🔍
+  </span>
+);
+
+const ExternalLink = ({ className }: { className?: string }) => (
+  <span className={className} aria-hidden="true">
+    ↗️
+  </span>
+);
 
 export const metadata: Metadata = {
   title: "关于 AI导航站",
@@ -47,16 +79,13 @@ export default function AboutPage() {
       title: "安装助手",
       description: "安装浏览器扩展和AI导航助手脚本，一键采集AI工具信息",
       action: (
-        <Link href="/scripts/ai-nav-collector.user.js">
-          <Button
-            variant="outline"
-            size="sm"
-            className="mt-2 group relative overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
-            <Download className="h-4 w-4 mr-2 transition-transform group-hover:scale-110" />
-            安装脚本
-          </Button>
+        <Link
+          href="/scripts/ai-nav-collector.user.js"
+          className="mt-2 group relative overflow-hidden inline-flex items-center justify-center rounded-lg border border-border/30 px-4 py-2 text-sm font-medium"
+        >
+          <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
+          <Download className="h-4 w-4 mr-2 transition-transform group-hover:scale-110" />
+          安装脚本
         </Link>
       ),
     },
@@ -65,16 +94,13 @@ export default function AboutPage() {
       title: "提交工具",
       description: "发现好用的AI工具？点击提交按钮或使用助手快速分享",
       action: (
-        <Link href="/submit">
-          <Button
-            variant="outline"
-            size="sm"
-            className="mt-2 group relative overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
-            <Plus className="h-4 w-4 mr-2 transition-transform group-hover:scale-110" />
-            提交网站
-          </Button>
+        <Link
+          href="/submit"
+          className="mt-2 group relative overflow-hidden inline-flex items-center justify-center rounded-lg border border-border/30 px-4 py-2 text-sm font-medium"
+        >
+          <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
+          <Plus className="h-4 w-4 mr-2 transition-transform group-hover:scale-110" />
+          提交网站
         </Link>
       ),
     },
@@ -83,16 +109,13 @@ export default function AboutPage() {
       title: "发现使用",
       description: "通过搜索、分类、排行榜发现并使用优质AI工具",
       action: (
-        <Link href="/">
-          <Button
-            variant="outline"
-            size="sm"
-            className="mt-2 group relative overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
-            <Search className="h-4 w-4 mr-2 transition-transform group-hover:scale-110" />
-            开始探索
-          </Button>
+        <Link
+          href="/"
+          className="mt-2 group relative overflow-hidden inline-flex items-center justify-center rounded-lg border border-border/30 px-4 py-2 text-sm font-medium"
+        >
+          <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
+          <Search className="h-4 w-4 mr-2 transition-transform group-hover:scale-110" />
+          开始探索
         </Link>
       ),
     },
@@ -200,7 +223,7 @@ export default function AboutPage() {
             我们欢迎各种形式的贡献，无论是提交新的AI工具、改进网站功能，还是提供建议和反馈。
           </p>
           <a
-            href="https://github.com/liyown/ai-navigation"
+            href="https://github.com/aideepgeek/next-navi"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary/10 hover:bg-primary/15 text-primary transition-colors duration-500 group"
