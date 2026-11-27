@@ -50,6 +50,19 @@ export type Dict = {
   fieldDescEn: string
   submitButton: string
   submitNote: string
+  rankings: string
+  rankingsSubtitle: string
+  rankingsMonthlyVisits: string
+  rankingsOfficialUsers: string
+  rankingsTrancoRank: string
+  rankingsNoVisits: string
+  rankingsNoData: string
+  rankingsTop3: string
+  rankingsMethodTitle: string
+  rankingsMethodVisits: string
+  rankingsMethodTranco: string
+  rankingsMethodOfficial: string
+  rankingsMethodNote: string
 }
 
 const dict: Record<Lang, Dict> = {
@@ -98,6 +111,19 @@ const dict: Record<Lang, Dict> = {
     fieldDescEn: '一句话英文介绍（可选）',
     submitButton: '去 GitHub 提交',
     submitNote: '提交后由站长核实链接可用再收录，失效链接不收录。',
+    rankings: '排行榜',
+    rankingsSubtitle: '按月访问量与域名流量排序的 AI 工具热度榜',
+    rankingsMonthlyVisits: '月访问量',
+    rankingsOfficialUsers: '官方用户量',
+    rankingsTrancoRank: 'Tranco 全球排名',
+    rankingsNoVisits: '暂无访问量数据',
+    rankingsNoData: '暂无公开数据',
+    rankingsTop3: '访问量前三',
+    rankingsMethodTitle: '数据来源与说明',
+    rankingsMethodVisits: '月访问量：Toolify.ai 月榜（结合 SimilarWeb 校验），2026 年 11 月数据。',
+    rankingsMethodTranco: '没有访问量数据的工具按 Tranco 全球域名流量排名排序；同一域名下的产品共享排名（如 Google、Microsoft 系）。',
+    rankingsMethodOfficial: '官方用户量为厂商财报、发布会或第三方统计的公开口径，各行口径（周活 / 月活 / 注册用户）不同，不可直接比较。',
+    rankingsMethodNote: '访问量是网站流量的第三方估算，不等于 App 使用量，仅供参考；数据每月更新。',
   },
   en: {
     searchTitle: 'Search this site',
@@ -144,6 +170,19 @@ const dict: Record<Lang, Dict> = {
     fieldDescEn: 'One-line intro in English (optional)',
     submitButton: 'Submit on GitHub',
     submitNote: 'Submissions are reviewed — only tools with a working link are listed.',
+    rankings: 'Rankings',
+    rankingsSubtitle: 'AI tools ranked by monthly visits and domain traffic',
+    rankingsMonthlyVisits: 'Monthly visits',
+    rankingsOfficialUsers: 'Reported users',
+    rankingsTrancoRank: 'Tranco global rank',
+    rankingsNoVisits: 'No visit data',
+    rankingsNoData: 'No public data',
+    rankingsTop3: 'Top 3 by visits',
+    rankingsMethodTitle: 'Data sources & notes',
+    rankingsMethodVisits: 'Monthly visits: Toolify.ai monthly leaderboard, cross-checked with SimilarWeb, Nov 2026.',
+    rankingsMethodTranco: 'Tools without visit data are ordered by Tranco global domain rank; products sharing a domain share its rank (e.g. Google, Microsoft).',
+    rankingsMethodOfficial: 'Reported user counts come from vendor earnings, keynotes or third-party reports; each row uses its own metric (WAU / MAU / registered users), so they are not directly comparable.',
+    rankingsMethodNote: 'Visits are third-party estimates of website traffic, not app usage — for reference only; data is refreshed monthly.',
   },
 }
 
