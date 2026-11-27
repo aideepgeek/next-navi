@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@mui/material";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -83,10 +82,9 @@ export default function AboutPage() {
           href="https://github.com/aideepgeek/next-navi"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 group relative overflow-hidden inline-flex items-center justify-center rounded-lg border border-border/30 px-4 py-2 text-sm font-medium"
+          className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:opacity-90 transition-opacity"
         >
-          <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
-          <Download className="h-4 w-4 mr-2 transition-transform group-hover:scale-110" />
+          <Download className="h-4 w-4 transition-transform group-hover:scale-110" />
           GitHub 仓库
         </Link>
       ),
@@ -98,10 +96,9 @@ export default function AboutPage() {
       action: (
         <Link
           href="/submit"
-          className="mt-2 group relative overflow-hidden inline-flex items-center justify-center rounded-lg border border-border/30 px-4 py-2 text-sm font-medium"
+          className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-zinc-700 px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-zinc-300 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
         >
-          <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
-          <Plus className="h-4 w-4 mr-2 transition-transform group-hover:scale-110" />
+          <Plus className="h-4 w-4 transition-transform group-hover:scale-110" />
           提交网站
         </Link>
       ),
@@ -113,10 +110,9 @@ export default function AboutPage() {
       action: (
         <Link
           href="/"
-          className="mt-2 group relative overflow-hidden inline-flex items-center justify-center rounded-lg border border-border/30 px-4 py-2 text-sm font-medium"
+          className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-zinc-700 px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-zinc-300 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
         >
-          <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
-          <Search className="h-4 w-4 mr-2 transition-transform group-hover:scale-110" />
+          <Search className="h-4 w-4 transition-transform group-hover:scale-110" />
           开始探索
         </Link>
       ),
@@ -124,137 +120,121 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background/50 relative">
+    <div className="min-h-screen w-full bg-white text-slate-900 dark:bg-zinc-950 dark:text-zinc-100">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border/40">
-        <div className="container px-4 py-16 sm:py-24 mx-auto text-center">
-          <div className="relative inline-flex flex-col items-center">
-            <div className="relative">
-              <Brain className="h-14 w-14 sm:h-16 sm:w-16 text-primary animate-float" />
-              <div className="absolute inset-0 bg-primary/20 blur-2xl -z-10 animate-pulse [animation-duration:4s]" />
-            </div>
-            <div className="mt-8 sm:mt-10 space-y-4">
-              <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-foreground to-foreground/70 animate-fade-up [animation-delay:400ms] px-4">
-                发现优质 AI 工具的最佳平台
-              </h1>
-              <p className="text-base sm:text-lg md:text-xl text-muted-foreground/90 max-w-2xl mx-auto animate-fade-up [animation-delay:800ms] leading-relaxed px-4">
-                AI导航致力于帮助用户发现、分享和收藏优质的AI工具与资源，让你的AI之旅更轻松。
-              </p>
-            </div>
+      <section className="relative overflow-hidden bg-gradient-to-b from-indigo-50/90 via-white to-white dark:from-indigo-950/40 dark:via-zinc-950 dark:to-zinc-950">
+        <div aria-hidden className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-indigo-300/30 dark:bg-indigo-500/20 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -top-16 right-1/4 h-72 w-72 rounded-full bg-fuchsia-300/30 dark:bg-fuchsia-500/15 blur-3xl" />
+        <div className="relative container px-4 py-16 sm:py-24 mx-auto text-center">
+          <div className="animate-fade-up flex justify-center">
+            <span className="flex h-16 w-16 sm:h-[72px] sm:w-[72px] items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-3xl sm:text-4xl shadow-lg shadow-indigo-500/30">
+              <Brain className="h-9 w-9 sm:h-10 sm:w-10" />
+            </span>
           </div>
-        </div>
-        {/* Background Effect */}
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent animate-gradient-flow opacity-30" />
+          <div className="mt-8 space-y-4">
+            <h1 className="animate-fade-up text-4xl md:text-5xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 bg-clip-text text-transparent px-4">
+              发现优质 AI 工具的最佳平台
+            </h1>
+            <p className="animate-fade-up-delayed text-base sm:text-lg md:text-xl text-slate-500 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed px-4">
+              AI导航致力于帮助用户发现、分享和收藏优质的AI工具与资源，让你的AI之旅更轻松。
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="container px-4 py-12 sm:py-20 mx-auto">
+      <section className="container max-w-6xl px-4 py-12 sm:py-16 mx-auto">
+        <div className="flex items-center gap-3 mb-6">
+          <h2 className="text-2xl font-extrabold tracking-tight">核心功能</h2>
+          <span className="h-px flex-1 bg-slate-200 dark:bg-zinc-800" />
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {features.map((feature, index) => (
-            <Card
+            <div
               key={index}
-              className="group relative overflow-hidden backdrop-blur-sm border-border/30 bg-background/30 hover:shadow-lg transition-all duration-500 hover:-translate-y-1"
-              style={{ animationDelay: `${(index + 1) * 200}ms` }}
+              className="group rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-300 dark:hover:border-indigo-700"
             >
-              <CardContent className="p-5 sm:p-6">
-                <div className="flex sm:block items-center sm:items-start gap-4 sm:gap-0">
-                  <div className="flex-shrink-0 text-primary">
-                    <div className="relative inline-flex p-2 rounded-xl bg-primary/10 group-hover:bg-primary/15 transition-colors duration-500">
-                      {feature.icon}
-                      <div className="absolute inset-0 bg-primary/20 rounded-xl blur-md -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    </div>
-                  </div>
-                  <div className="min-w-0 sm:mt-4">
-                    <h3 className="text-base sm:text-lg font-semibold mb-1.5 sm:mb-2 group-hover:text-primary transition-colors duration-500">
-                      {feature.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground/80 group-hover:text-muted-foreground transition-colors duration-500 line-clamp-2 sm:line-clamp-none">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-2xl ring-1 ring-indigo-100 dark:ring-indigo-900/60 transition-transform duration-300 group-hover:scale-105">
+                {feature.icon}
+              </div>
+              <h3 className="mt-4 text-base sm:text-lg font-bold transition-colors group-hover:text-indigo-600 dark:group-hover:text-indigo-300">
+                {feature.title}
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
+                {feature.description}
+              </p>
+            </div>
           ))}
         </div>
       </section>
 
       {/* Steps Section */}
-      <section className="container px-4 py-12 sm:py-20 mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+      <section className="container max-w-6xl px-4 py-12 sm:py-16 mx-auto">
+        <div className="flex items-center gap-3 mb-6">
+          <h2 className="text-2xl font-extrabold tracking-tight">如何参与</h2>
+          <span className="h-px flex-1 bg-slate-200 dark:bg-zinc-800" />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
           {steps.map((step, index) => (
             <div
               key={index}
-              className="group relative p-5 sm:p-6 rounded-xl border border-border/30 bg-background/30 backdrop-blur-sm animate-fade-up hover:shadow-lg transition-all duration-500"
-              style={{ animationDelay: `${(index + 1) * 300}ms` }}
+              className="group rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-300 dark:hover:border-indigo-700"
             >
-              <div className="flex items-start gap-4 mb-4">
-                <div className="flex-shrink-0 relative flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary group-hover:bg-primary/15 transition-colors duration-500">
+              <div className="flex items-start gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-xl ring-1 ring-indigo-100 dark:ring-indigo-900/60 transition-transform duration-300 group-hover:scale-105">
                   {step.icon}
-                  <div className="absolute inset-0 bg-primary/20 rounded-xl blur-md -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-base sm:text-lg font-semibold group-hover:text-primary transition-colors duration-500">
+                  <h3 className="text-base sm:text-lg font-bold transition-colors group-hover:text-indigo-600 dark:group-hover:text-indigo-300">
                     {step.title}
                   </h3>
-                  <p className="mt-1.5 text-sm text-muted-foreground/80 group-hover:text-muted-foreground transition-colors duration-500">
+                  <p className="mt-1.5 text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
                     {step.description}
                   </p>
                 </div>
               </div>
-              <div className="ml-14">{step.action}</div>
-              {index < steps.length - 1 && (
-                <div className="hidden md:block absolute top-1/2 left-[calc(100%+0.5rem)] w-4 border-t border-dashed border-border/50">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/30 to-transparent animate-glow-line-horizontal" />
-                </div>
-              )}
+              <div className="mt-5 flex">{step.action}</div>
             </div>
           ))}
         </div>
       </section>
 
       {/* Contact Section */}
-      <section className="container px-4 py-16 sm:py-24 mx-auto text-center border-t border-border/40">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-xl sm:text-2xl font-bold mb-6 sm:mb-8">
-            加入我们
-          </h2>
-          <p className="text-base text-muted-foreground/90 mb-8 sm:mb-10 px-4">
+      <section className="container max-w-6xl px-4 pb-16 sm:pb-24 mx-auto">
+        <div className="rounded-3xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm px-6 py-10 sm:p-12 text-center">
+          <h2 className="text-2xl font-extrabold tracking-tight">加入我们</h2>
+          <p className="mt-4 text-base text-slate-500 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
             我们欢迎各种形式的贡献，无论是提交新的AI工具、改进网站功能，还是提供建议和反馈。
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
             <a
               href="https://aideepgeek.github.io/ai-daily/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary/10 hover:bg-primary/15 text-primary transition-colors duration-500 group"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-zinc-800 px-4 py-2 text-sm font-medium text-slate-600 dark:text-zinc-300 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors group"
             >
-              <span className="text-sm sm:text-base font-medium">AI Daily ｜ 每天精选 AI 动态</span>
-              <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1 duration-500" />
+              <span>AI Daily ｜ 每天精选 AI 动态</span>
+              <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5 duration-300" />
             </a>
             <a
               href="https://theme-hub-six.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary/10 hover:bg-primary/15 text-primary transition-colors duration-500 group"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-zinc-800 px-4 py-2 text-sm font-medium text-slate-600 dark:text-zinc-300 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors group"
             >
-              <span className="text-sm sm:text-base font-medium">ThemeHub ｜ 免费建站主题</span>
-              <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1 duration-500" />
+              <span>ThemeHub ｜ 免费建站主题</span>
+              <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5 duration-300" />
+            </a>
+            <a
+              href="https://github.com/aideepgeek/next-navi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-zinc-800 px-4 py-2 text-sm font-medium text-slate-600 dark:text-zinc-300 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors group"
+            >
+              <span>访问 GitHub 仓库</span>
+              <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5 duration-300" />
             </a>
           </div>
-          <a
-            href="https://github.com/aideepgeek/next-navi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary/10 hover:bg-primary/15 text-primary transition-colors duration-500 group"
-          >
-            <span className="text-sm sm:text-base font-medium">
-              访问 GitHub 仓库
-            </span>
-            <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1 duration-500" />
-          </a>
         </div>
       </section>
     </div>
