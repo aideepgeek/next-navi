@@ -15,8 +15,7 @@
                 "id": "002",
                 "link": "https://theme-hub-six.vercel.app/",
                 "name": "ThemeHub",
-                "img": null,
-                "icon": "https://theme-hub-six.vercel.app/favicon.ico"
+                "img": "themehub.svg"
             }
         ],
         "title": "DeepGeek 精选",

@@ -29,6 +29,12 @@ export type Dict = {
   language: string
   themeLight: string
   themeDark: string
+  statTools: string
+  statCategories: string
+  statBilingual: string
+  backToTop: string
+  copyLink: string
+  copied: string
   favorites: string
   favoritesEmpty: string
   allTools: string
@@ -71,6 +77,12 @@ const dict: Record<Lang, Dict> = {
     language: 'EN',
     themeLight: '浅色',
     themeDark: '深色',
+    statTools: '个工具',
+    statCategories: '个分类',
+    statBilingual: '中英双语',
+    backToTop: '回到顶部',
+    copyLink: '复制链接',
+    copied: '已复制',
     favorites: '我的收藏',
     favoritesEmpty: '还没有收藏，点击卡片右上角的 ★ 收藏工具',
     allTools: '全部工具',
@@ -111,6 +123,12 @@ const dict: Record<Lang, Dict> = {
     language: '中文',
     themeLight: 'Light',
     themeDark: 'Dark',
+    statTools: 'tools',
+    statCategories: 'categories',
+    statBilingual: 'Bilingual',
+    backToTop: 'Back to top',
+    copyLink: 'Copy link',
+    copied: 'Copied',
     favorites: 'My favorites',
     favoritesEmpty: 'No favorites yet — tap ★ on a card to save it',
     allTools: 'All tools',

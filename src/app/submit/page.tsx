@@ -30,7 +30,7 @@ export default function SubmitPage() {
   }
 
   const inputCls =
-    'w-full rounded-md border-2 border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 outline-none focus:border-blue-500'
+    'w-full rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2.5 outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/15 transition-shadow'
 
   return (
     <div className="w-full min-h-screen flex justify-center bg-white dark:bg-zinc-950">
@@ -102,7 +102,7 @@ export default function SubmitPage() {
           </label>
           <button
             type="submit"
-            className="h-11 rounded-md bg-blue-500 text-white font-medium mt-2"
+            className="h-11 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold mt-2 shadow-lg shadow-indigo-500/25 hover:opacity-90 transition-opacity"
           >
             {t.submitButton} ↗
           </button>
