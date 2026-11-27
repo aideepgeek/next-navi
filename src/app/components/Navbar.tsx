@@ -16,6 +16,11 @@ import StarIcon from '@mui/icons-material/Star'
 import ArticleIcon from '@mui/icons-material/Article'
 import BuildIcon from '@mui/icons-material/Build'
 import FolderIcon from '@mui/icons-material/Folder'
+import SmartToyIcon from '@mui/icons-material/SmartToy'
+import WorkIcon from '@mui/icons-material/Work'
+import DesignServicesIcon from '@mui/icons-material/DesignServices'
+import TranslateIcon from '@mui/icons-material/Translate'
+import RecordVoiceOverIcon from '@mui/icons-material/RecordVoiceOver'
 import { useRouter } from 'next/navigation'
 import { sections, sectionTitle, sisterProjects } from '../../lib/navi'
 import { useLang } from '../providers'
@@ -35,6 +40,11 @@ const iconsByTitle: Record<string, React.ReactNode> = {
   'AI新闻': <AnnouncementIcon />,
   '大模型API': <DeviceHubIcon />,
   'Agent工具': <PsychologyAltIcon />,
+  'AI机器人': <SmartToyIcon />,
+  'AI办公': <WorkIcon />,
+  'AI设计': <DesignServicesIcon />,
+  'AI翻译': <TranslateIcon />,
+  'AI语音': <RecordVoiceOverIcon />,
 }
 
 const Navbar = () => {

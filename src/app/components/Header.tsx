@@ -23,7 +23,9 @@ export default function Header() {
 
   return (
     <Disclosure as="nav" className="bg-gray-800 dark:bg-zinc-950 dark:border-b dark:border-zinc-800 w-full fixed z-50">
-      <div className="max-w-7xl">
+      {/* No max-w-7xl cap here: the bar spans the full viewport width so the
+          language / theme toggles sit at the far right edge. */}
+      <div className="w-full px-4 sm:px-6">
         <div className="relative flex h-16 items-center">
           <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
             {/* Mobile menu button*/}
@@ -37,10 +39,10 @@ export default function Header() {
           <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
             <Link
               href="/"
-              className="w-64 flex justify-center items-center gap-2 shrink-0"
+              className="flex w-auto sm:w-64 justify-center items-center gap-2 shrink-0"
             >
               <CategoryIcon className="h-10 w-10 bg-white rounded-full p-0.5" />
-              <span className="text-2xl font-bold text-white">
+              <span className="text-xl sm:text-2xl font-bold text-white">
                 {lang === 'en' ? 'AI Nav' : 'AI导航站'}
               </span>
             </Link>
@@ -61,7 +63,8 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="absolute inset-y-0 right-0 flex items-center gap-1 pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+          {/* Pushed to the far right with ml-auto; nothing sits beyond it. */}
+          <div className="ml-auto flex shrink-0 items-center gap-1">
             {/* Language toggle: 中文 / EN */}
             <button
               type="button"
