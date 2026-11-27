@@ -19,11 +19,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://next-navi.vercel.app'),
   title: "AI导航站 | Next-Navi — Discover Great AI Tools",
-  description: "AI导航站：精选 109 个 AI 对话、编程、绘画、视频、音乐、搜索与 Agent 工具，支持中英文切换与深色模式。AI Daily 与 ThemeHub 同属 DeepGeek 精选。",
+  description: "AI导航站：精选 107 个 AI 对话、编程、绘画、视频、音乐、搜索与 Agent 工具，支持中英文切换与深色模式。AI Daily 与 ThemeHub 同属 DeepGeek 精选。",
   keywords: ["AI导航", "AI工具", "ChatGPT", "DeepSeek", "AI搜索", "AI绘画", "AI视频", "AI编程", "Next-Navi"],
   openGraph: {
     title: "AI导航站 | Next-Navi",
-    description: "精选 109 个 AI 工具：对话、编程、绘画、视频、音乐、搜索、Agent，支持中英文切换与深色模式。",
+    description: "精选 107 个 AI 工具：对话、编程、绘画、视频、音乐、搜索、Agent，支持中英文切换与深色模式。",
     url: "https://next-navi.vercel.app/",
     siteName: "AI导航站 Next-Navi",
     locale: "zh_CN",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "AI导航站 | Next-Navi",
-    description: "精选 109 个 AI 工具，支持中英文切换与深色模式。",
+    description: "精选 107 个 AI 工具，支持中英文切换与深色模式。",
   },
 };
 

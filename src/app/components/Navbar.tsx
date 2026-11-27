@@ -13,7 +13,6 @@ import SearchIcon from '@mui/icons-material/Search'
 import SmartDisplayIcon from '@mui/icons-material/SmartDisplay'
 import MusicNoteIcon from '@mui/icons-material/MusicNote'
 import StarIcon from '@mui/icons-material/Star'
-import BuildIcon from '@mui/icons-material/Build'
 import FolderIcon from '@mui/icons-material/Folder'
 import SmartToyIcon from '@mui/icons-material/SmartToy'
 import WorkIcon from '@mui/icons-material/Work'
@@ -29,10 +28,8 @@ const iconsByTitle: Record<string, React.ReactNode> = {
   'AI热门工具': <WhatshotIcon />,
   'AI对话聊天': <ChatIcon />,
   'AI搜索': <SearchIcon />,
-  'AI文本工具': <EditNoteIcon />,
   'AI写作与办公': <EditNoteIcon />,
-  'AI编程工具': <CodeIcon />,
-  'AI开发与开源': <BuildIcon />,
+  '编程与开发': <CodeIcon />,
   'AI绘画': <BrushIcon />,
   'AI视频': <SmartDisplayIcon />,
   'AI音乐': <MusicNoteIcon />,
@@ -82,7 +79,7 @@ const Navbar = () => {
 
   return (
     <div className="h-screen bg-white dark:bg-zinc-950 border-r border-slate-200/80 dark:border-zinc-800 flex flex-col items-center gap-4 mt-16 overflow-y-auto pb-24">
-      <div className="mt-6 w-full px-4 h-full flex flex-col gap-8">
+      <div className="mt-6 w-full px-4 h-full flex flex-col gap-3">
         <p className="text-xs font-semibold tracking-widest text-slate-400 dark:text-zinc-500 uppercase">
           {t.categories}
         </p>
