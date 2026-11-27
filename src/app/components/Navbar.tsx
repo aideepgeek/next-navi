@@ -1,108 +1,98 @@
 'use client'
 
 import React from 'react'
-import WhatshotIcon from '@mui/icons-material/Whatshot';
-import ChatIcon from '@mui/icons-material/Chat';
-import EditNoteIcon from '@mui/icons-material/EditNote';
-import CodeIcon from '@mui/icons-material/Code';
-import BrushIcon from '@mui/icons-material/Brush';
-import AnnouncementIcon from '@mui/icons-material/Announcement';
-import DeviceHubIcon from '@mui/icons-material/DeviceHub';
-import PsychologyAltIcon from '@mui/icons-material/PsychologyAlt';
-import { useRouter } from 'next/navigation';
+import WhatshotIcon from '@mui/icons-material/Whatshot'
+import ChatIcon from '@mui/icons-material/Chat'
+import EditNoteIcon from '@mui/icons-material/EditNote'
+import CodeIcon from '@mui/icons-material/Code'
+import BrushIcon from '@mui/icons-material/Brush'
+import AnnouncementIcon from '@mui/icons-material/Announcement'
+import DeviceHubIcon from '@mui/icons-material/DeviceHub'
+import PsychologyAltIcon from '@mui/icons-material/PsychologyAlt'
+import SearchIcon from '@mui/icons-material/Search'
+import SmartDisplayIcon from '@mui/icons-material/SmartDisplay'
+import MusicNoteIcon from '@mui/icons-material/MusicNote'
+import StarIcon from '@mui/icons-material/Star'
+import ArticleIcon from '@mui/icons-material/Article'
+import BuildIcon from '@mui/icons-material/Build'
+import FolderIcon from '@mui/icons-material/Folder'
+import { useRouter } from 'next/navigation'
+import { sections, sectionTitle, sisterProjects } from '../../lib/navi'
+import { useLang } from '../providers'
 
-type Props = {}
+const iconsByTitle: Record<string, React.ReactNode> = {
+  'DeepGeek 精选': <StarIcon />,
+  'AI热门工具': <WhatshotIcon />,
+  'AI对话聊天': <ChatIcon />,
+  'AI搜索': <SearchIcon />,
+  'AI文本工具': <EditNoteIcon />,
+  'AI写作与办公': <EditNoteIcon />,
+  'AI编程工具': <CodeIcon />,
+  'AI开发与开源': <BuildIcon />,
+  'AI绘画': <BrushIcon />,
+  'AI视频': <SmartDisplayIcon />,
+  'AI音乐': <MusicNoteIcon />,
+  'AI新闻': <AnnouncementIcon />,
+  '大模型API': <DeviceHubIcon />,
+  'Agent工具': <PsychologyAltIcon />,
+}
 
-const Navbar = (props: Props) => {
+const Navbar = () => {
+  const router = useRouter()
+  const { lang, t } = useLang()
 
-    const router = useRouter()
-
-    const handleClick = (text: string) => {
-        if (window.location.pathname === '/') {
-            const element = document.getElementById(text)
-            element?.scrollIntoView({behavior: 'smooth'})
-        } else {
-            router.push(`/`)
-            setTimeout(() => {
-                const element = document.getElementById(text)
-                element?.scrollIntoView({behavior: 'smooth'})
-            }, 300)
-        }
+  const handleClick = (text: string) => {
+    if (window.location.pathname === '/') {
+      document.getElementById(text)?.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      router.push('/')
+      setTimeout(() => {
+        document.getElementById(text)?.scrollIntoView({ behavior: 'smooth' })
+      }, 300)
     }
+  }
 
   return (
-    <div className='h-screen bg-slate-300 flex flex-col items-center gap-4 mt-16'> 
-        <div className='mt-6 w-3/4 h-full flex flex-col gap-8'>
-            {/* menu */}
-            <div className='flex flex-col items-center justify-center w-3/4 gap-6'>
-                    {/* 第一行 */}
-                    <div
-                        className='flex w-full h-10 items-center gap-4 cursor-pointer'
-                        onClick={() => handleClick('AI热门工具')}
-                    >
-                        <WhatshotIcon />
-                        <p className='tracking-widest'>AI热门工具</p>
-                    </div>
-
-
-                    <div
-                        onClick={() => handleClick('AI对话聊天')}
-                        className='flex w-full h-10 items-center gap-4 cursor-pointer'
-                    >
-                        <ChatIcon />
-                        <p className="tracking-widest">AI对话聊天</p>
-                    </div>
-
-                    <div
-                        onClick={() => handleClick('AI文本工具')}
-                        className='flex w-full h-10 items-center gap-4 cursor-pointer'
-                    >
-                        <EditNoteIcon />
-                        <p className="tracking-widest select-none">AI文本工具</p>
-                    </div>
-
-                    <div
-                        onClick={() => handleClick('AI编程工具')}
-                        className='flex w-full h-10 items-center gap-4 cursor-pointer'
-                    >
-                        <CodeIcon />
-                        <p className="tracking-widest select-none">AI编程工具</p>
-                    </div>
-
-                    <div
-                        className='flex w-full h-10 items-center gap-4 cursor-pointer'
-                        onClick={() => handleClick('AI绘画')}
-                    >
-                        <BrushIcon />
-                        <p className="tracking-widest select-none">AI绘画</p>
-                    </div>
-
-                    <div
-                        className='flex w-full h-10 items-center gap-4 cursor-pointer'
-                        onClick={() => handleClick('AI新闻')}
-                    >
-                        <AnnouncementIcon />
-                        <p className="tracking-widest select-none">AI新闻</p>
-                    </div>
-
-                    <div
-                        className='flex w-full h-10 items-center gap-4 cursor-pointer'
-                        onClick={() => handleClick('大模型API')}
-                    >
-                        <DeviceHubIcon />
-                        <p className="tracking-widest select-none">大模型API</p>
-                    </div>
-
-                    <div
-                        className='flex w-full h-10 items-center gap-4 cursor-pointer'
-                        onClick={() => handleClick('Agent工具')}
-                    >
-                        <PsychologyAltIcon />
-                        <p className="tracking-widest select-none">Agent工具</p>
-                    </div>
-
-                </div>
+    <div className="h-screen bg-slate-200 dark:bg-zinc-900 flex flex-col items-center gap-4 mt-16 overflow-y-auto pb-24">
+      <div className="mt-6 w-3/4 h-full flex flex-col gap-8">
+        <p className="text-xs font-semibold tracking-widest text-slate-500 dark:text-zinc-400 uppercase">
+          {t.categories}
+        </p>
+        {/* menu: built from data.json so new sections show up automatically */}
+        <div className="flex flex-col items-center justify-center w-3/4 gap-5">
+          {sections.map((section) => (
+            <div
+              key={section.title}
+              className="flex w-full h-10 items-center gap-4 cursor-pointer text-slate-800 dark:text-zinc-200 hover:text-blue-600 dark:hover:text-blue-400"
+              onClick={() => handleClick(section.title)}
+            >
+              {iconsByTitle[section.title] ?? <FolderIcon />}
+              <p className="tracking-widest select-none text-sm">{sectionTitle(section, lang)}</p>
+            </div>
+          ))}
         </div>
+
+        {/* Sister projects */}
+        <div className="border-t border-slate-300 dark:border-zinc-700 pt-4">
+          <p className="text-xs font-semibold tracking-widest text-slate-500 dark:text-zinc-400 uppercase mb-4">
+            {t.deepgeekPicks}
+          </p>
+          <div className="flex flex-col gap-3">
+            {sisterProjects.map((project) => (
+              <a
+                key={project.name}
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-sm text-slate-800 dark:text-zinc-200 hover:text-blue-600 dark:hover:text-blue-400"
+              >
+                <ArticleIcon className="size-5 shrink-0" />
+                <span>{project.name}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

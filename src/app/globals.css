@@ -1,5 +1,6 @@
 /* stylelint-disable at-rule-no-unknown */
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -10,11 +11,16 @@
   --foreground: #171717;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Class-driven dark mode: toggled by the theme switch in the header.
+   The initial class is set by the inline script in layout.tsx before
+   first paint, and the choice is persisted in localStorage. */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {

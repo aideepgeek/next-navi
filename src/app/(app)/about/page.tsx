@@ -76,16 +76,18 @@ export default function AboutPage() {
   const steps = [
     {
       icon: <Download className="h-5 w-5" />,
-      title: "安装助手",
-      description: "安装浏览器扩展和AI导航助手脚本，一键采集AI工具信息",
+      title: "参与共建",
+      description: "在 GitHub 上查看源码、提 issue 或提交新的 AI 工具",
       action: (
         <Link
-          href="/scripts/ai-nav-collector.user.js"
+          href="https://github.com/aideepgeek/next-navi"
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-2 group relative overflow-hidden inline-flex items-center justify-center rounded-lg border border-border/30 px-4 py-2 text-sm font-medium"
         >
           <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
           <Download className="h-4 w-4 mr-2 transition-transform group-hover:scale-110" />
-          安装脚本
+          GitHub 仓库
         </Link>
       ),
     },
@@ -95,7 +97,9 @@ export default function AboutPage() {
       description: "发现好用的AI工具？点击提交按钮或使用助手快速分享",
       action: (
         <Link
-          href="/submit"
+          href="https://github.com/aideepgeek/next-navi/issues"
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-2 group relative overflow-hidden inline-flex items-center justify-center rounded-lg border border-border/30 px-4 py-2 text-sm font-medium"
         >
           <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
@@ -222,6 +226,26 @@ export default function AboutPage() {
           <p className="text-base text-muted-foreground/90 mb-8 sm:mb-10 px-4">
             我们欢迎各种形式的贡献，无论是提交新的AI工具、改进网站功能，还是提供建议和反馈。
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
+            <a
+              href="https://aideepgeek.github.io/ai-daily/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary/10 hover:bg-primary/15 text-primary transition-colors duration-500 group"
+            >
+              <span className="text-sm sm:text-base font-medium">AI Daily ｜ 每天精选 AI 动态</span>
+              <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1 duration-500" />
+            </a>
+            <a
+              href="https://github.com/aideepgeek/ThemeHub"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary/10 hover:bg-primary/15 text-primary transition-colors duration-500 group"
+            >
+              <span className="text-sm sm:text-base font-medium">ThemeHub ｜ 免费建站主题</span>
+              <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1 duration-500" />
+            </a>
+          </div>
           <a
             href="https://github.com/aideepgeek/next-navi"
             target="_blank"
