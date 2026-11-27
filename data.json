@@ -14,7 +14,9 @@
                 "description_en": "75 free themes with verified live previews for Jekyll, Hugo, Hexo and Astro — pick a theme before building your site.",
                 "id": "002",
                 "link": "https://theme-hub-six.vercel.app/",
-                "name": "ThemeHub"
+                "name": "ThemeHub",
+                "img": null,
+                "icon": "https://theme-hub-six.vercel.app/favicon.ico"
             }
         ],
         "title": "DeepGeek 精选",
@@ -752,7 +754,8 @@
                 "name": "WorkBuddy",
                 "description": "腾讯云的桌面 AI Agent 工作台，一句话下达任务、自主操作本地文件并交付成品",
                 "description_en": "Tencent Cloud's desktop AI agent workspace — describe the job and it plans, executes and delivers",
-                "link": "https://www.workbuddy.cn/"
+                "link": "https://www.workbuddy.cn/",
+                "img": "workbuddy.svg"
             },
             {
                 "id": "1502",

@@ -7,6 +7,7 @@ export interface Card {
   description: string
   description_en: string
   img?: string
+  icon?: string
   link: string
 }
 
