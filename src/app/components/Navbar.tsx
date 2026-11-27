@@ -13,7 +13,6 @@ import SearchIcon from '@mui/icons-material/Search'
 import SmartDisplayIcon from '@mui/icons-material/SmartDisplay'
 import MusicNoteIcon from '@mui/icons-material/MusicNote'
 import StarIcon from '@mui/icons-material/Star'
-import ArticleIcon from '@mui/icons-material/Article'
 import BuildIcon from '@mui/icons-material/Build'
 import FolderIcon from '@mui/icons-material/Folder'
 import SmartToyIcon from '@mui/icons-material/SmartToy'
@@ -22,7 +21,7 @@ import DesignServicesIcon from '@mui/icons-material/DesignServices'
 import TranslateIcon from '@mui/icons-material/Translate'
 import RecordVoiceOverIcon from '@mui/icons-material/RecordVoiceOver'
 import { useRouter } from 'next/navigation'
-import { sections, sectionTitle, sisterProjects } from '../../lib/navi'
+import { sections, sectionTitle } from '../../lib/navi'
 import { useLang } from '../providers'
 
 const iconsByTitle: Record<string, React.ReactNode> = {
@@ -111,28 +110,6 @@ const Navbar = () => {
               </div>
             )
           })}
-        </div>
-
-        {/* Sister projects */}
-        <div className="rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-900/70 p-4">
-          <p className="text-xs font-semibold tracking-widest text-slate-400 dark:text-zinc-500 uppercase mb-3">
-            {t.deepgeekPicks}
-          </p>
-          <div className="flex flex-col gap-1">
-            {sisterProjects.map((project) => (
-              <a
-                key={project.name}
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm font-medium text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
-              >
-                <ArticleIcon className="size-5 shrink-0 text-slate-400 dark:text-zinc-500" />
-                <span>{project.name}</span>
-                <span className="ml-auto text-xs text-slate-400">↗</span>
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </div>
