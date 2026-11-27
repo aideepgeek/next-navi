@@ -1,43 +1,32 @@
 'use client'
 
-import Image from "next/image";
 import { useMemo, useState } from "react";
 
 import Link from "next/link";
 import { sections, sectionTitle, cardDescription, type Card } from "../lib/navi";
-import { useLang } from "./providers";
-
-function CardIcon({ card }: { card: Card }) {
-  if (card.img) {
-    return (
-      <Image
-        src={`/img/${card.img}`}
-        alt={card.name}
-        width={60}
-        height={60}
-        className="rounded-lg"
-      />
-    )
-  }
-  return (
-    <span className="flex h-[60px] w-[60px] items-center justify-center rounded-lg bg-blue-100 text-2xl font-bold text-blue-700 dark:bg-blue-900 dark:text-blue-200">
-      {card.name.charAt(0)}
-    </span>
-  )
-}
+import { useLang, useFavorites } from "./providers";
+import CardIcon from "./components/CardIcon";
 
 export default function Home() {
   const { lang, t } = useLang()
+  const { favorites, toggleFavorite, isFavorite } = useFavorites()
   const [search, setSearch] = useState('')
+  const [onlyFavorites, setOnlyFavorites] = useState(false)
 
   const query = search.trim().toLowerCase()
+  const totalCount = sections.reduce((n, s) => n + s.cards.length, 0)
 
   // Live search across names and descriptions (both languages).
   // Empty query shows everything; no separate "search" click needed.
   const filteredSections = useMemo(() => {
-    if (!query) return sections
+    const base = onlyFavorites
+      ? sections
+          .map((s) => ({ ...s, cards: s.cards.filter((c) => favorites.includes(c.id)) }))
+          .filter((s) => s.cards.length > 0)
+      : sections
+    if (!query) return base
     const out = []
-    for (const section of sections) {
+    for (const section of base) {
       const sectionMatches =
         section.title.toLowerCase().includes(query) ||
         section.title_en.toLowerCase().includes(query)
@@ -51,7 +40,7 @@ export default function Home() {
       if (cards.length > 0) out.push({ ...section, cards })
     }
     return out
-  }, [query])
+  }, [query, onlyFavorites, favorites])
 
   const resultCount = filteredSections.reduce((n, s) => n + s.cards.length, 0)
 
@@ -81,6 +70,23 @@ export default function Home() {
             </button>
           )}
         </form>
+        {/* 全部 / 我的收藏 */}
+        <div className="flex gap-2 mt-4">
+          <button
+            type="button"
+            onClick={() => setOnlyFavorites(false)}
+            className={`h-9 rounded-full px-4 text-sm font-medium border ${onlyFavorites ? 'border-gray-300 dark:border-zinc-700' : 'bg-blue-500 border-blue-500 text-white'}`}
+          >
+            {t.allTools} ({totalCount})
+          </button>
+          <button
+            type="button"
+            onClick={() => setOnlyFavorites(true)}
+            className={`h-9 rounded-full px-4 text-sm font-medium border ${onlyFavorites ? 'bg-amber-400 border-amber-400 text-black' : 'border-gray-300 dark:border-zinc-700'}`}
+          >
+            ★ {t.favorites} ({favorites.length})
+          </button>
+        </div>
         {query && (
           <p className="mt-3 text-sm text-gray-500 dark:text-zinc-400">
             {t.resultsFor} {resultCount} {t.resultsUnit}
@@ -92,7 +98,9 @@ export default function Home() {
       <div>
         {filteredSections.length === 0 ? (
           <div className="text-center py-16 px-4">
-            <p className="text-lg font-medium">{t.noResults}</p>
+            <p className="text-lg font-medium">
+              {onlyFavorites && !query ? t.favoritesEmpty : t.noResults}
+            </p>
             <p className="text-sm text-gray-500 dark:text-zinc-400 mt-2">{t.noResultsHint}</p>
           </div>
         ) : (
@@ -107,25 +115,38 @@ export default function Home() {
               </p>
               <div className="flex flex-row w-full flex-wrap">
                 {section.cards.map((card) => (
-                  <Link
-                    href={`/card/${card.id}`}
-                    className="h-32 w-full sm:w-1/2 lg:w-1/5 p-4"
+                  <div
+                    className="relative h-32 w-full sm:w-1/2 lg:w-1/5 p-4"
                     key={card.id}
                   >
-                    <div className="h-full w-full bg-white dark:bg-zinc-800 rounded-lg flex flex-row flex-wrap items-center border border-slate-100 dark:border-zinc-700 shadow-sm hover:shadow-md transition-shadow">
-                      <div className="w-2/5 flex items-center justify-center">
-                        <CardIcon card={card} />
+                    <Link
+                      href={`/card/${card.id}`}
+                      className="block h-full w-full"
+                    >
+                      <div className="h-full w-full bg-white dark:bg-zinc-800 rounded-lg flex flex-row flex-wrap items-center border border-slate-100 dark:border-zinc-700 shadow-sm hover:shadow-md transition-shadow">
+                        <div className="w-2/5 flex items-center justify-center">
+                          <CardIcon card={card} />
+                        </div>
+                        <div className="flex flex-col w-3/5 p-2">
+                          <p className="text-xs lg:text-lg font-bold line-clamp-1">
+                            {card.name}
+                          </p>
+                          <p className="text-xs lg:text-sm line-clamp-2 text-gray-500 dark:text-zinc-400">
+                            {cardDescription(card, lang)}
+                          </p>
+                        </div>
                       </div>
-                      <div className="flex flex-col w-3/5 p-2">
-                        <p className="text-xs lg:text-lg font-bold line-clamp-1">
-                          {card.name}
-                        </p>
-                        <p className="text-xs lg:text-sm line-clamp-2 text-gray-500 dark:text-zinc-400">
-                          {cardDescription(card, lang)}
-                        </p>
-                      </div>
-                    </div>
-                  </Link>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => toggleFavorite(card.id)}
+                      title={isFavorite(card.id) ? t.unfavorite : t.favorite}
+                      aria-label={`${isFavorite(card.id) ? t.unfavorite : t.favorite}: ${card.name}`}
+                      className={`absolute top-6 right-6 text-xl leading-none ${isFavorite(card.id) ? 'text-amber-400' : 'text-gray-300 dark:text-zinc-600 hover:text-amber-400'}`}
+                    >
+                      {isFavorite(card.id) ? '★' : '☆'}
+                    </button>
+                  </div>
                 ))}
               </div>
             </div>

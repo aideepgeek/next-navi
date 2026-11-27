@@ -13,7 +13,7 @@
                 "description": "75 个带已核实预览链接的免费主题，覆盖 Jekyll / Hugo / Hexo / Astro，建站先挑主题",
                 "description_en": "75 free themes with verified live previews for Jekyll, Hugo, Hexo and Astro — pick a theme before building your site.",
                 "id": "002",
-                "link": "https://github.com/aideepgeek/ThemeHub",
+                "link": "https://theme-hub-six.vercel.app/",
                 "name": "ThemeHub"
             }
         ],

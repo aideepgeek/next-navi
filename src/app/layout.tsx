@@ -17,9 +17,35 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://next-navi.vercel.app'),
   title: "AI导航站 | Next-Navi — Discover Great AI Tools",
-  description: "AI导航站：精选 AI 对话、编程、绘画、视频、音乐、搜索与 Agent 工具，支持中英文切换与深色模式。AI Daily 与 ThemeHub 同属 DeepGeek 精选。",
+  description: "AI导航站：精选 109 个 AI 对话、编程、绘画、视频、音乐、搜索与 Agent 工具，支持中英文切换与深色模式。AI Daily 与 ThemeHub 同属 DeepGeek 精选。",
+  keywords: ["AI导航", "AI工具", "ChatGPT", "DeepSeek", "AI搜索", "AI绘画", "AI视频", "AI编程", "Next-Navi"],
+  openGraph: {
+    title: "AI导航站 | Next-Navi",
+    description: "精选 109 个 AI 工具：对话、编程、绘画、视频、音乐、搜索、Agent，支持中英文切换与深色模式。",
+    url: "https://next-navi.vercel.app/",
+    siteName: "AI导航站 Next-Navi",
+    locale: "zh_CN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "AI导航站 | Next-Navi",
+    description: "精选 109 个 AI 工具，支持中英文切换与深色模式。",
+  },
 };
+
+// Structured data: WebSite, so search engines understand the site.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'AI导航站 Next-Navi',
+  alternateName: 'Next-Navi',
+  url: 'https://next-navi.vercel.app/',
+  inLanguage: 'zh-CN',
+  description: '精选 AI 工具的导航站：AI 对话、编程、绘画、视频、音乐、搜索与 Agent 工具。',
+}
 
 // Set the initial theme class before first paint to avoid a flash.
 // Reads the saved choice, falls back to the system preference.
@@ -34,6 +60,10 @@ export default function RootLayout({
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Providers>

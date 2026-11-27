@@ -4,7 +4,7 @@
 
 **在线访问：[https://next-navi.vercel.app/](https://next-navi.vercel.app/)**（Vercel 自动部署，推 main 即上线）
 
-> **DeepGeek 精选**：本站与 [AI Daily](https://aideepgeek.github.io/ai-daily/)（每天精选全球 AI 动态）及 [ThemeHub](https://github.com/aideepgeek/ThemeHub)（75 个带已核实预览的免费建站主题）同属 DeepGeekAI，站内顶部、侧栏与页脚均可互达。
+> **DeepGeek 精选**：本站与 [AI Daily](https://aideepgeek.github.io/ai-daily/)（每天精选全球 AI 动态）及 [ThemeHub](https://theme-hub-six.vercel.app/)（75 个带已核实预览的免费建站主题）同属 DeepGeekAI，站内顶部、侧栏与页脚均可互达。
 
 ## 功能
 
@@ -13,6 +13,7 @@
 - **黑白背景切换**：右上角一键切换浅色 / 深色模式，首次按系统偏好，之后记住你的选择，不闪屏。
 - **实时搜索**：输入即过滤，按工具名、中英文描述、分类名匹配，支持清空与结果计数。
 - **工具详情页**：`/card/[id]` 展示介绍与直达链接，并推荐同类工具。
+- **图片优化**：本地 logo 由 Next.js 自动转 AVIF/WebP；没有本地 logo 的工具先用官网 favicon 兜底，拿不到再显示首字母占位。
 - **数据驱动**：所有分类与卡片都在 `data.json` 里，加工具只需改一个文件，侧栏自动同步。
 
 ## 本地运行
@@ -53,7 +54,7 @@ npm run lint    # 代码检查
 | 项目 | 说明 | 链接 |
 | --- | --- | --- |
 | AI Daily | 每天精选全球 AI 动态、工具评测与趋势分析 | [aideepgeek.github.io/ai-daily](https://aideepgeek.github.io/ai-daily/) |
-| ThemeHub | 75 个免费主题，Jekyll / Hugo / Hexo / Astro，预览链接均已核实 | [github.com/aideepgeek/ThemeHub](https://github.com/aideepgeek/ThemeHub) |
+| ThemeHub | 75 个免费主题，Jekyll / Hugo / Hexo / Astro，预览链接均已核实 | [theme-hub-six.vercel.app](https://theme-hub-six.vercel.app/)（[源码](https://github.com/aideepgeek/ThemeHub)） |
 | next-navi | 本站源码 | [github.com/aideepgeek/next-navi](https://github.com/aideepgeek/next-navi) |
 
 ## 技术栈

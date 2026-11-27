@@ -46,7 +46,7 @@ export const sisterProjects = [
   {
     name: 'ThemeHub',
     nameZh: 'ThemeHub',
-    url: 'https://github.com/aideepgeek/ThemeHub',
+    url: 'https://theme-hub-six.vercel.app/',
     description: '75 个带已核实预览的免费建站主题',
     description_en: '75 free site themes with verified live previews',
   },

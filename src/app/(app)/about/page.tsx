@@ -97,9 +97,7 @@ export default function AboutPage() {
       description: "发现好用的AI工具？点击提交按钮或使用助手快速分享",
       action: (
         <Link
-          href="https://github.com/aideepgeek/next-navi/issues"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/submit"
           className="mt-2 group relative overflow-hidden inline-flex items-center justify-center rounded-lg border border-border/30 px-4 py-2 text-sm font-medium"
         >
           <div className="absolute inset-0 bg-gradient-shine animate-background-shine" />
@@ -237,7 +235,7 @@ export default function AboutPage() {
               <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1 duration-500" />
             </a>
             <a
-              href="https://github.com/aideepgeek/ThemeHub"
+              href="https://theme-hub-six.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary/10 hover:bg-primary/15 text-primary transition-colors duration-500 group"

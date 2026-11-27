@@ -29,6 +29,21 @@ export type Dict = {
   language: string
   themeLight: string
   themeDark: string
+  favorites: string
+  favoritesEmpty: string
+  allTools: string
+  submitTool: string
+  favorite: string
+  unfavorite: string
+  submitTitle: string
+  submitDesc: string
+  fieldName: string
+  fieldLink: string
+  fieldCategory: string
+  fieldDescZh: string
+  fieldDescEn: string
+  submitButton: string
+  submitNote: string
 }
 
 const dict: Record<Lang, Dict> = {
@@ -56,6 +71,21 @@ const dict: Record<Lang, Dict> = {
     language: 'EN',
     themeLight: '浅色',
     themeDark: '深色',
+    favorites: '我的收藏',
+    favoritesEmpty: '还没有收藏，点击卡片右上角的 ★ 收藏工具',
+    allTools: '全部工具',
+    submitTool: '提交工具',
+    favorite: '收藏',
+    unfavorite: '取消收藏',
+    submitTitle: '提交新工具',
+    submitDesc: '发现好用的 AI 工具？填表提交，会在 GitHub 上为你打开一个预填好的 issue，登录后点提交即可。',
+    fieldName: '工具名称',
+    fieldLink: '官网链接',
+    fieldCategory: '分类',
+    fieldDescZh: '一句话中文介绍',
+    fieldDescEn: '一句话英文介绍（可选）',
+    submitButton: '去 GitHub 提交',
+    submitNote: '提交后由站长核实链接可用再收录，失效链接不收录。',
   },
   en: {
     searchTitle: 'Search this site',
@@ -81,6 +111,21 @@ const dict: Record<Lang, Dict> = {
     language: '中文',
     themeLight: 'Light',
     themeDark: 'Dark',
+    favorites: 'My favorites',
+    favoritesEmpty: 'No favorites yet — tap ★ on a card to save it',
+    allTools: 'All tools',
+    submitTool: 'Submit a tool',
+    favorite: 'Favorite',
+    unfavorite: 'Unfavorite',
+    submitTitle: 'Submit a new tool',
+    submitDesc: 'Found a great AI tool? Fill in the form and a pre-filled GitHub issue will open — sign in and submit it.',
+    fieldName: 'Tool name',
+    fieldLink: 'Official link',
+    fieldCategory: 'Category',
+    fieldDescZh: 'One-line intro in Chinese',
+    fieldDescEn: 'One-line intro in English (optional)',
+    submitButton: 'Submit on GitHub',
+    submitNote: 'Submissions are reviewed — only tools with a working link are listed.',
   },
 }
 
@@ -116,12 +161,30 @@ export function useTheme() {
   return useContext(ThemeContext)
 }
 
+interface FavoritesContextValue {
+  favorites: string[]
+  toggleFavorite: (id: string) => void
+  isFavorite: (id: string) => boolean
+}
+
+const FavoritesContext = createContext<FavoritesContextValue>({
+  favorites: [],
+  toggleFavorite: () => {},
+  isFavorite: () => false,
+})
+
+export function useFavorites() {
+  return useContext(FavoritesContext)
+}
+
 const LANG_KEY = 'next-navi-lang'
 const THEME_KEY = 'next-navi-theme'
+const FAVORITES_KEY = 'next-navi-favorites'
 
 export default function Providers({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('zh')
   const [theme, setThemeState] = useState<Theme>('light')
+  const [favorites, setFavorites] = useState<string[]>([])
 
   // Sync with localStorage / the pre-paint script in layout.tsx on first mount.
   useEffect(() => {
@@ -137,6 +200,15 @@ export default function Providers({ children }: { children: ReactNode }) {
         setThemeState(savedTheme)
       } else if (document.documentElement.classList.contains('dark')) {
         setThemeState('dark')
+      }
+    } catch {
+      // keep defaults
+    }
+    try {
+      const savedFav = window.localStorage.getItem(FAVORITES_KEY)
+      if (savedFav) {
+        const parsed: unknown = JSON.parse(savedFav)
+        if (Array.isArray(parsed)) setFavorites(parsed.filter((v): v is string => typeof v === 'string'))
       }
     } catch {
       // keep defaults
@@ -165,10 +237,26 @@ export default function Providers({ children }: { children: ReactNode }) {
     }
   }
 
+  const toggleFavorite = (id: string) => {
+    setFavorites((prev) => {
+      const next = prev.includes(id) ? prev.filter((v) => v !== id) : [...prev, id]
+      try {
+        window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(next))
+      } catch {
+        // ignore
+      }
+      return next
+    })
+  }
+
+  const isFavorite = (id: string) => favorites.includes(id)
+
   return (
     <LangContext.Provider value={{ lang, t: dict[lang], setLang, toggleLang }}>
       <ThemeContext.Provider value={{ theme, toggleTheme }}>
-        {children}
+        <FavoritesContext.Provider value={{ favorites, toggleFavorite, isFavorite }}>
+          {children}
+        </FavoritesContext.Provider>
       </ThemeContext.Provider>
     </LangContext.Provider>
   )

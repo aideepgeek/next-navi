@@ -17,7 +17,8 @@ export default function Header() {
   const navigation = [
     { name: t.home, href: '/', external: false },
     { name: t.aiDaily, href: 'https://aideepgeek.github.io/ai-daily/', external: true },
-    { name: t.themeHub, href: 'https://github.com/aideepgeek/ThemeHub', external: true },
+    { name: t.themeHub, href: 'https://theme-hub-six.vercel.app/', external: true },
+    { name: t.submitTool, href: '/submit', external: false },
     { name: t.about, href: '/about', external: false },
   ]
 
