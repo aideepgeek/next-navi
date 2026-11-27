@@ -83,7 +83,7 @@ const Navbar = () => {
 
   return (
     <div className="h-screen bg-white dark:bg-zinc-950 border-r border-slate-200/80 dark:border-zinc-800 flex flex-col items-center gap-4 mt-16 overflow-y-auto pb-24">
-      <div className="mt-6 w-3/4 h-full flex flex-col gap-8">
+      <div className="mt-6 w-full px-4 h-full flex flex-col gap-8">
         <p className="text-xs font-semibold tracking-widest text-slate-400 dark:text-zinc-500 uppercase">
           {t.categories}
         </p>
@@ -104,7 +104,7 @@ const Navbar = () => {
                 <span className={`shrink-0 [&>svg]:size-5 ${active ? 'text-indigo-500 dark:text-indigo-400' : 'text-slate-400 dark:text-zinc-500'}`}>
                   {iconsByTitle[section.title] ?? <FolderIcon />}
                 </span>
-                <p className="tracking-wide select-none flex-1 truncate">{sectionTitle(section, lang)}</p>
+                <p className="tracking-wide select-none flex-1 leading-snug">{sectionTitle(section, lang)}</p>
                 <span className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold leading-none ${active ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300' : 'bg-slate-100 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500'}`}>
                   {section.cards.length}
                 </span>

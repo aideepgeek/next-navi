@@ -71,11 +71,11 @@ export default function RootLayout({
           <Header />
 
           <div className="flex">
-            <div className="w-64 h-screen flex-none fixed hidden md:block">
+            <div className="w-72 h-screen flex-none fixed hidden md:block">
               <Navbar />
             </div>
 
-            <div className="flex-1 md:ml-64 mt-16">
+            <div className="flex-1 md:ml-72 mt-16">
               {children}
             </div>
 
