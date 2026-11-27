@@ -2,6 +2,8 @@
 
 精选 AI 工具的导航站，基于 Next.js 15 + React 19 + Tailwind CSS 4 构建。
 
+**在线访问：[https://next-navi.vercel.app/](https://next-navi.vercel.app/)**（Vercel 自动部署，推 main 即上线）
+
 > **DeepGeek 精选**：本站与 [AI Daily](https://aideepgeek.github.io/ai-daily/)（每天精选全球 AI 动态）及 [ThemeHub](https://github.com/aideepgeek/ThemeHub)（75 个带已核实预览的免费建站主题）同属 DeepGeekAI，站内顶部、侧栏与页脚均可互达。
 
 ## 功能
