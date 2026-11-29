@@ -50,6 +50,8 @@ export type Dict = {
   fieldDescEn: string
   submitButton: string
   submitNote: string
+  shareX: string
+  shareNative: string
   rankings: string
   rankingsSubtitle: string
   rankingsMonthlyVisits: string
@@ -124,6 +126,8 @@ const dict: Record<Lang, Dict> = {
     rankingsMethodTranco: '没有访问量数据的工具按 Tranco 全球域名流量排名排序；同一域名下的产品共享排名（如 Google、Microsoft 系）。',
     rankingsMethodOfficial: '官方用户量为厂商财报、发布会或第三方统计的公开口径，各行口径（周活 / 月活 / 注册用户）不同，不可直接比较。',
     rankingsMethodNote: '访问量是网站流量的第三方估算，不等于 App 使用量，仅供参考；数据每月更新。',
+    shareX: '分享到 X',
+    shareNative: '分享',
   },
   en: {
     searchTitle: 'Search this site',
@@ -183,6 +187,8 @@ const dict: Record<Lang, Dict> = {
     rankingsMethodTranco: 'Tools without visit data are ordered by Tranco global domain rank; products sharing a domain share its rank (e.g. Google, Microsoft).',
     rankingsMethodOfficial: 'Reported user counts come from vendor earnings, keynotes or third-party reports; each row uses its own metric (WAU / MAU / registered users), so they are not directly comparable.',
     rankingsMethodNote: 'Visits are third-party estimates of website traffic, not app usage — for reference only; data is refreshed monthly.',
+    shareX: 'Share on X',
+    shareNative: 'Share',
   },
 }
 

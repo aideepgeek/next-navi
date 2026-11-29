@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { sectionTitle, cardDescription, type Card, type Section } from '../../../lib/navi'
 import { useLang, useFavorites } from '../../providers'
@@ -10,8 +10,35 @@ export default function CardDetail({ card, section }: { card: Card; section: Sec
   const { lang, t } = useLang()
   const { toggleFavorite, isFavorite } = useFavorites()
   const [copied, setCopied] = useState(false)
+  const [canNativeShare, setCanNativeShare] = useState(false)
   const cardData = card
   const related = section.cards.filter((c) => c.id !== card.id).slice(0, 5)
+
+  useEffect(() => {
+    setCanNativeShare(typeof navigator !== 'undefined' && 'share' in navigator)
+  }, [])
+
+  const handleShareX = () => {
+    const url = window.location.href
+    const text = `${cardData.name} | AI导航站`
+    window.open(
+      `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+      '_blank',
+      'noopener,noreferrer',
+    )
+  }
+
+  const handleNativeShare = async () => {
+    try {
+      await navigator.share({
+        title: `${cardData.name} | AI导航站`,
+        text: cardDescription(cardData, lang),
+        url: window.location.href,
+      })
+    } catch {
+      // user dismissed the share sheet — no-op
+    }
+  }
 
   const handleCopy = async () => {
     try {
@@ -68,6 +95,22 @@ export default function CardDetail({ card, section }: { card: Card; section: Sec
                 >
                   {copied ? `✓ ${t.copied}` : t.copyLink}
                 </button>
+                <button
+                  type="button"
+                  onClick={handleShareX}
+                  className="text-sm font-medium px-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
+                >
+                  𝕏 {t.shareX}
+                </button>
+                {canNativeShare && (
+                  <button
+                    type="button"
+                    onClick={handleNativeShare}
+                    className="text-sm font-medium px-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
+                  >
+                    {t.shareNative}
+                  </button>
+                )}
               </div>
             </div>
           </div>

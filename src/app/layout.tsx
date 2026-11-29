@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import './globals.css';
+import { Analytics } from '@vercel/analytics/react'
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
@@ -33,6 +34,9 @@ export const metadata: Metadata = {
     card: "summary",
     title: "AI导航站 | Next-Navi",
     description: "精选 107 个 AI 工具，支持中英文切换与深色模式。",
+  },
+  alternates: {
+    canonical: "/",
   },
 };
 
@@ -83,6 +87,7 @@ export default function RootLayout({
 
           {/* footer */}
           <Footer />
+          <Analytics />
         </Providers>
       </body>
     </html>
