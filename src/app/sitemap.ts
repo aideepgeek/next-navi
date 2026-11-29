@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { sections } from '../lib/navi'
+import { sections, sectionSlug } from '../lib/navi'
 
 const BASE = 'https://next-navi.vercel.app'
 
@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/submit`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
   ]
   for (const section of sections) {
+    pages.push({
+      url: `${BASE}/category/${sectionSlug(section)}`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    })
     for (const card of section.cards) {
       pages.push({
         url: `${BASE}/card/${card.id}`,

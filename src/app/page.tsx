@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import Link from "next/link";
-import { sections, sectionTitle, cardDescription } from "../lib/navi";
+import { sections, sectionTitle, cardDescription, sectionSlug } from "../lib/navi";
 import { useLang, useFavorites } from "./providers";
 import CardIcon from "./components/CardIcon";
 
@@ -176,6 +176,12 @@ export default function Home() {
                   {section.cards.length}
                 </span>
                 <span className="h-px flex-1 bg-slate-200 dark:bg-zinc-800" />
+                <Link
+                  href={`/category/${sectionSlug(section)}`}
+                  className="shrink-0 text-sm font-medium text-slate-400 dark:text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
+                >
+                  {lang === 'en' ? 'View all →' : '查看全部 →'}
+                </Link>
               </div>
               <div className="flex flex-row w-full flex-wrap">
                 {section.cards.map((card) => (

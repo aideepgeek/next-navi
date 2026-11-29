@@ -27,6 +27,31 @@ export function cardDescription(card: Card, lang: Lang): string {
   return lang === 'en' ? card.description_en : card.description
 }
 
+/** Short English slugs for the category landing pages (/category/[slug]). */
+export const sectionSlugs: Record<string, string> = {
+  'DeepGeek 精选': 'deepgeek-picks',
+  'AI热门工具': 'trending',
+  'AI对话聊天': 'ai-chat',
+  'AI搜索': 'ai-search',
+  'AI写作与办公': 'writing-office',
+  '编程与开发': 'coding-dev',
+  'AI绘画': 'image',
+  'AI视频': 'video',
+  'AI音乐': 'music',
+  'AI新闻': 'news',
+  '大模型API': 'llm-apis',
+  'Agent工具': 'agents',
+  'AI机器人': 'ai-bots',
+  'AI办公': 'office',
+  'AI设计': 'design',
+  'AI翻译': 'translation',
+  'AI语音': 'voice',
+}
+
+export function sectionSlug(section: Section): string {
+  return sectionSlugs[section.title] ?? section.title
+}
+
 export function findCard(cardId: string): { card: Card; section: Section } | null {
   for (const section of sections) {
     const card = section.cards.find((c) => c.id === cardId)
