@@ -29,11 +29,20 @@ export const metadata: Metadata = {
     siteName: "AI导航站 Next-Navi",
     locale: "zh_CN",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "AI导航站 — 发现优质 AI 工具",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "AI导航站 | Next-Navi",
     description: "精选 107 个 AI 工具，支持中英文切换与深色模式。",
+    images: ["/opengraph-image"],
   },
   alternates: {
     canonical: "/",
